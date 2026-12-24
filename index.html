@@ -6,6 +6,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Favorite Person ❤️</title>
 <style>
+.envelope-section {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 190px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8e263f, #c65b76);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+  transition: transform .4s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope-heart {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.envelope-title {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.envelope-hint {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.envelope.opening {
+  animation: envelopeOpen .9s ease forwards;
+}
+
+@keyframes envelopeOpen {
+  50% {
+    transform: scale(1.15) rotate(-3deg);
+    opacity: .8;
+  }
+  100% {
+    transform: scale(.7);
+    opacity: 0;
+  }
+}
+
+.letter-container {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 15px;
+  animation: letterAppear 1.2s ease;
+}
+
+.letter-paper {
+  background: #fffaf2;
+  color: #542c36;
+  padding: 35px 25px;
+  border: 2px solid #d9a6a9;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.15);
+  line-height: 2;
+}
+
+.letter-decoration {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.signature {
+  text-align: right;
+  font-family: Georgia, serif;
+  color: #a33c58;
+  font-size: 19px;
+  margin-top: 30px;
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+ <style>
+ 
 *{box-sizing:border-box}
 body{
  margin:0;
@@ -66,6 +165,27 @@ button{
  <br>
  <button onclick="unlock()">دخول ❤️</button>
  <p id="error"></p>
+</div>
+
+<div class="envelope-section" id="envelopeSection">
+  <button class="envelope" id="openEnvelope">
+    <span class="envelope-heart">❤️</span>
+    <span class="envelope-title">To My Mohamed ❤️</span>
+    <span class="envelope-hint">Click to open your letter</span>
+  </button>
+</div>
+
+<div class="letter-container" id="loveLetter" hidden>
+  <div class="letter-paper">
+    <div class="letter-decoration">❤️</div>
+    <div class="message">
+      <!-- ضعي هنا رسالة الحب القديمة -->
+    </div>
+    <p class="signature">
+      بكل حب<br>
+      Yours, Hend ❤️
+    </p>
+  </div>
 </div>
 
 <div class="card" id="content">
@@ -138,6 +258,7 @@ function unlock(){
   document.getElementById('error').textContent='الباسورد مش صح، جرب تاني ❤️';
  }
 }
+<script> document.getElementById("openEnvelope").addEventListener("click", function () {   const envelope = document.getElementById("envelopeSection");   const letter = document.getElementById("loveLetter");    this.classList.add("opening");    setTimeout(() => {     envelope.style.display = "none";     letter.hidden = false;   }, 850); });
 </script>
 
 </body>
