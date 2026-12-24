@@ -408,7 +408,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
     .nav-btn {
@@ -424,22 +423,6 @@
 
     .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .photo-counter { font-size: 0.95rem; font-weight: 600; color: var(--burgundy-dark); direction: ltr; }
-
-    .upload-label {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 18px;
-      border-radius: 14px;
-      border: 1.5px dashed var(--burgundy);
-      color: var(--burgundy);
-      background: #fdf6ee;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .hidden-input { display: none; }
-    .status-text { margin-top: 10px; font-size: 0.85rem; color: var(--burgundy); min-height: 20px; }
 
     /* مشغل الأغنية */
     .music-info { margin-bottom: 16px; }
@@ -559,8 +542,7 @@
         <div class="gallery-viewer">
           <img id="gallery-img" src="" alt="صورنا الحلوة" />
           <div id="gallery-placeholder" class="gallery-placeholder">
-            لسه مضفتيش صور هنا 💕<br />
-            اضغطي على الزرار اللي تحت واختاري صوركم من الموبايل.
+            جاري تحميل الصور... 💕
           </div>
         </div>
         <div class="gallery-controls">
@@ -568,9 +550,6 @@
           <span id="photo-counter" class="photo-counter">0 / 0</span>
           <button id="next-photo-btn" class="nav-btn" type="button" disabled>التالية</button>
         </div>
-        <label for="photos-input" class="upload-label">➕ إضافة صورنا من الموبايل</label>
-        <input id="photos-input" class="hidden-input" type="file" accept="image/*" multiple />
-        <div id="photos-status" class="status-text"></div>
       </section>
 
       <!-- مشغل الأغنية -->
@@ -581,7 +560,7 @@
           <div class="song-artist">بهاء سلطان</div>
         </div>
         <div class="audio-player-box">
-          <audio id="song-audio" preload="metadata"></audio>
+          <audio id="song-audio" preload="metadata" playsinline></audio>
           <button id="play-pause-btn" class="play-pause-btn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
           <div class="progress-wrap">
             <input id="audio-progress" class="progress-bar" type="range" min="0" max="100" value="0" />
@@ -590,9 +569,6 @@
               <span id="total-time">0:00</span>
             </div>
           </div>
-          <label for="audio-input" class="upload-label">🎵 اختيار ملف الأغنية (MP3)</label>
-          <input id="audio-input" class="hidden-input" type="file" accept="audio/*" />
-          <div id="audio-status" class="status-text"></div>
         </div>
       </section>
 
@@ -600,30 +576,20 @@
     </div>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    // ====== ضعي بيانات مشروع Firebase الخاصة بكِ هنا ======
-    const firebaseConfig = {
-      apiKey: "PUT_YOUR_API_KEY_HERE",
-      authDomain: "PUT_YOUR_AUTH_DOMAIN_HERE",
-      projectId: "PUT_YOUR_PROJECT_ID_HERE",
-      storageBucket: "PUT_YOUR_STORAGE_BUCKET_HERE",
-      messagingSenderId: "PUT_YOUR_MESSAGING_SENDER_ID_HERE",
-      appId: "PUT_YOUR_APP_ID_HERE"
-    };
-
-    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PUT_YOUR_");
-    let storage = null;
-    let db = null;
-
-    if (isFirebaseConfigured) {
-      const app = initializeApp(firebaseConfig);
-      storage = getStorage(app);
-      db = getFirestore(app);
-    }
+  <script>
+    // ====== الملفات الثابتة المرفوعة على GitHub ======
+    const REPO_PHOTOS = [
+      "./1.jpg.JPG",
+      "./2.jpg.jpg",
+      "./3.jpg.jpg",
+      "./4.jpg.PNG",
+      "./5.jpg.jpg",
+      "./6.jpg.jpg",
+      "./7.jpg.PNG",
+      "./8.jpg.PNG",
+      "./9.jpg.PNG"
+    ];
+    const REPO_SONG_URL = "./song.mp4%20copy%20copy.mp4";
 
     // ====== 1. القلوب المتحركة ======
     const heartsContainer = document.getElementById('hearts-container');
@@ -673,7 +639,6 @@
         envelopeScreen.classList.remove('active');
         mainScreen.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        loadCloudMedia();
       }, 850);
     }
     envelopeWrapper.addEventListener('click', openLetter);
@@ -700,15 +665,13 @@
     setInterval(updateTimer, 1000);
 
     // ====== 5. معرض الصور ======
-    const galleryPhotos = [];
+    const galleryPhotos = [...REPO_PHOTOS];
     let currentPhotoIndex = 0;
     const galleryImg = document.getElementById('gallery-img');
     const galleryPlaceholder = document.getElementById('gallery-placeholder');
     const prevPhotoBtn = document.getElementById('prev-photo-btn');
     const nextPhotoBtn = document.getElementById('next-photo-btn');
     const photoCounter = document.getElementById('photo-counter');
-    const photosInput = document.getElementById('photos-input');
-    const photosStatus = document.getElementById('photos-status');
 
     function renderGallery() {
       const total = galleryPhotos.length;
@@ -733,44 +696,12 @@
     prevPhotoBtn.addEventListener('click', () => { currentPhotoIndex--; renderGallery(); });
     nextPhotoBtn.addEventListener('click', () => { currentPhotoIndex++; renderGallery(); });
 
-    photosInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-
-      if (!isFirebaseConfigured) {
-        files.forEach((file) => galleryPhotos.push(URL.createObjectURL(file)));
-        currentPhotoIndex = 0;
-        renderGallery();
-        photosStatus.textContent = 'تم عرض الصور محلياً للمعاينة. أضيفي إعدادات Firebase لتظهر لمحمد عبر الإنترنت.';
-        return;
-      }
-
-      photosStatus.textContent = 'جاري رفع الصور على السحابة... ⏳';
-      try {
-        for (const file of files) {
-          const fileName = `photos/${Date.now()}_${file.name}`;
-          const storageRef = ref(storage, fileName);
-          await uploadBytes(storageRef, file);
-          const url = await getDownloadURL(storageRef);
-          await addDoc(collection(db, 'photos'), { url, createdAt: Date.now() });
-          galleryPhotos.push(url);
-        }
-        currentPhotoIndex = galleryPhotos.length - 1;
-        renderGallery();
-        photosStatus.textContent = 'تم حفظ الصور بنجاح ❤️ وهتظهر لمحمد أول ما يفتح الرابط.';
-      } catch (err) {
-        photosStatus.textContent = 'حصل خطأ أثناء الرفع. تأكدي من إعدادات وقواعد Firebase Storage.';
-      }
-    });
-
     // ====== 6. مشغل الأغنية ======
     const audioEl = document.getElementById('song-audio');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const audioProgress = document.getElementById('audio-progress');
     const currentTimeEl = document.getElementById('current-time');
     const totalTimeEl = document.getElementById('total-time');
-    const audioInput = document.getElementById('audio-input');
-    const audioStatus = document.getElementById('audio-status');
 
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return '0:00';
@@ -778,21 +709,14 @@
     }
 
     playPauseBtn.addEventListener('click', () => {
-      if (!audioEl.src) {
-        audioStatus.textContent = 'اختاري ملف الأغنية (MP3) الأول.';
-        return;
-      }
+      if (!audioEl.src) return;
       if (audioEl.paused) {
         audioEl.play().then(() => {
           playPauseBtn.textContent = '❚❚';
-          audioStatus.textContent = 'جاري التشغيل... 🎶';
-        }).catch(() => {
-          audioStatus.textContent = 'اضغطي مرة تانية لتشغيل الأغنية.';
-        });
+        }).catch(() => {});
       } else {
         audioEl.pause();
         playPauseBtn.textContent = '▶';
-        audioStatus.textContent = 'تم الإيقاف مؤقتاً';
       }
     });
 
@@ -812,60 +736,10 @@
       if (audioEl.duration) audioEl.currentTime = (audioProgress.value / 100) * audioEl.duration;
     });
 
-    audioInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      if (!isFirebaseConfigured) {
-        audioEl.src = URL.createObjectURL(file);
-        audioEl.load();
-        playPauseBtn.textContent = '▶';
-        audioStatus.textContent = `تم تحميل "${file.name}" للمعاينة المحلية. أضيفي إعدادات Firebase ليسمعها محمد.`;
-        return;
-      }
-
-      audioStatus.textContent = 'جاري رفع الأغنية على السحابة... ⏳';
-      try {
-        const storageRef = ref(storage, `audio/our_song_${Date.now()}.mp3`);
-        await uploadBytes(storageRef, file);
-        const url = await getDownloadURL(storageRef);
-        await setDoc(doc(db, 'settings', 'song'), { url, name: file.name, updatedAt: Date.now() });
-        audioEl.src = url;
-        audioEl.load();
-        playPauseBtn.textContent = '▶';
-        audioStatus.textContent = 'تم حفظ الأغنية بنجاح ❤️ وهتشتغل عند محمد تلقائياً.';
-      } catch (err) {
-        audioStatus.textContent = 'حصل خطأ أثناء رفع الأغنية. تأكدي من إعدادات Firebase.';
-      }
-    });
-
-    // ====== 7. جلب الصور والأغنية من السحابة تلقائياً ======
-    async function loadCloudMedia() {
-      if (!isFirebaseConfigured) return;
-
-      try {
-        const q = query(collection(db, 'photos'), orderBy('createdAt', 'asc'));
-        const snapshot = await getDocs(q);
-        galleryPhotos.length = 0;
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          if (data.url) galleryPhotos.push(data.url);
-        });
-        renderGallery();
-      } catch (err) {
-        photosStatus.textContent = 'تعذر تحميل الصور المحفوظة.';
-      }
-
-      try {
-        const songSnap = await getDoc(doc(db, 'settings', 'song'));
-        if (songSnap.exists() && songSnap.data().url) {
-          audioEl.src = songSnap.data().url;
-          audioEl.load();
-          audioStatus.textContent = 'الأغنية جاهزة للتشغيل 🎶';
-        }
-      } catch (err) {
-        audioStatus.textContent = 'تعذر تحميل الأغنية المحفوظة.';
-      }
+    renderGallery();
+    if (REPO_SONG_URL) {
+      audioEl.src = REPO_SONG_URL;
+      audioEl.load();
     }
   </script>
 </body>
