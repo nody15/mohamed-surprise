@@ -249,15 +249,20 @@ Yours, Hend ❤️
 </div>
 
 <script>
+
 function unlock(){
- const pass=document.getElementById('password').value;
- if(pass==='2/11'){
-  document.getElementById('lock').style.display='none';
-  document.getElementById('content').style.display='block';
- }else{
-  document.getElementById('error').textContent='الباسورد مش صح، جرب تاني ❤️';
- }
+  const pass = document.getElementById('password').value;
+
+  if(pass === '2/11'){
+    document.getElementById('lock').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    document.getElementById('envelopeSection').style.display = 'block';
+  }else{
+    document.getElementById('error').textContent =
+      'الباسورد مش صح، جرب تاني ❤️';
+  }
 }
+
 <script> document.getElementById("openEnvelope").addEventListener("click", function () {   const envelope = document.getElementById("envelopeSection");   const letter = document.getElementById("loveLetter");    this.classList.add("opening");    setTimeout(() => {     envelope.style.display = "none";     letter.hidden = false;   }, 850); });
 </script>
 
