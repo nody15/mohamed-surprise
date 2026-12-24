@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favorite Person ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(145deg,#210d20,#612b4b,#a45d75);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:25px 16px;
+}
+.card{
+ max-width:650px;
+ margin:35px auto;
+ padding:30px 22px;
+ background:#ffffff15;
+ border:1px solid #ffffff40;
+ border-radius:25px;
+ box-shadow:0 10px 40px #0004;
+}
+h1{color:#ffd5e6;font-size:30px}
+input{
+ padding:14px;
+ width:80%;
+ max-width:280px;
+ border:0;
+ border-radius:12px;
+ text-align:center;
+ font-size:18px;
+}
+button{
+ padding:13px 30px;
+ margin:15px;
+ border:0;
+ border-radius:25px;
+ background:#f5b5d0;
+ color:#54233e;
+ font-size:17px;
+ font-weight:bold;
+}
+#content{display:none}
+.message{
+ text-align:right;
+ line-height:2.1;
+ font-size:17px;
+ white-space:pre-line;
+}
+.heart{font-size:35px}
+</style>
+</head>
+<body>
+
+<div class="card" id="lock">
+ <div class="heart">❤️ 🔐 ❤️</div>
+ <h1>My Favorite Person</h1>
+ <p>فيه ذكرى حلوة مستنياك ❤️</p>
+ <p>اكتب الباسورد عشان تدخل</p>
+ <input id="password" type="password" placeholder="Password">
+ <br>
+ <button onclick="unlock()">دخول ❤️</button>
+ <p id="error"></p>
+</div>
+
+<div class="card" id="content">
+ <h1>My Favorite Person ❤️</h1>
+ <p>2/11/2025</p>
+ <div class="heart">❤️</div>
+
+ <div class="message">
+حبوبي الجميل،
+
+عارف إيه أكتر حاجة بحبها فيك؟ إنك بقيت بالنسبالي أكتر من مجرد حبيبي وانك صاحبي وابني وسندي ومخزن اسراري ، طول الوقت بحس معاك إني في مكاني الصح ، واللي نفسي أحكيله كل حاجة حتى لو كانت تفاصيل صغيرة ملهاش أي أهمية عند أي حد غيرنا.
+بحب وجودك جنبي، بحب لما تضحك، وبحب نظراتك ليا، وبحب إحساسي وأنا ماسكة إيدك، كأني ماسكة الدنيا كلها ومش محتاجة من الحياة حاجة تانية.
+بحب كل صورة لينا، وكل ذكرى جمعتنا، وكل لحظة بسيطة عدت علينا
+نفسي أفضل الشخص اللي تحب تحكيله لما تكون مبسوط، واللي تلاقيه جنبك لما تكون تعبان، ونفضل نطمن بعض ونخاف على بعض ونختار بعض كل يوم.
+يا محمد، أنا مش بوعدك إن كل الأيام هتكون سهلة، بس بوعدك إن دايما هكون جمبك وهنعدي كل حاجة سوا
+ربنا يخليك ليا، ودايما نفضل لبعض البيت اللي بنرجعله مهما الدنيا تعبتنا.
+بحبك في كل حالاتك، في ضحكتك وسكوتك، في كلامك وتفاصيلك، وفي كل يوم بيعدي وإنت فيه معايا.
+
+بكل حب
+Yours, Hend ❤️
+ </div>
+
+ <div class="heart">💗 💗 💗</div>
+</div>
+
+<script>
+function unlock(){
+ const pass=document.getElementById('password').value;
+ if(pass==='2/11'){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('content').style.display='block';
+ }else{
+  document.getElementById('error').textContent='الباسورد مش صح، جرب تاني ❤️';
+ }
+}
+</script>
+
+</body>
+</html>
